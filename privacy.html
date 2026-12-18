@@ -28,7 +28,7 @@
 <main>
   <h1>Xcrypto Analysis</h1>
   <p class="data">App: Xcrypto Analysis (nome sul telefono / name on the phone: Xcrypto)</p>
-  <p class="data">Ultimo aggiornamento / Last updated: 12/12/2026</p>
+  <p class="data">Ultimo aggiornamento / Last updated: 18/12/2026</p>
   <nav class="lingue"><a href="#it">Italiano</a><a href="#en">English</a></nav>
 
   <!-- ============================== ITALIANO ============================== -->
@@ -48,7 +48,9 @@
     <p>L'app salva solo nella sua memoria privata sul telefono:</p>
     <ul>
       <li>i dati di mercato scaricati (prezzi e storico), per funzionare più velocemente e anche con connessione scarsa;</li>
-      <li>le impostazioni (lingua e numero di criptovalute analizzate).</li>
+      <li>le impostazioni (lingua e numero di criptovalute analizzate);</li>
+      <li>le criptovalute preferite, quelle aggiunte da te e gli avvisi di prezzo che imposti;</li>
+      <li>se hai acquistato "Rimuovi annunci" (solo come promemoria: la verifica è fatta da Google Play).</li>
     </ul>
     <p>Questi dati non vengono inviati allo sviluppatore. Si cancellano disinstallando l'app oppure da
        Impostazioni Android &gt; App &gt; Xcrypto &gt; Spazio di archiviazione &gt; Cancella dati.</p>
@@ -60,6 +62,8 @@
     <ul>
       <li><strong>Binance</strong> (api.binance.com, data-api.binance.vision): prezzi, candele e volumi;</li>
       <li><strong>Coinbase, Bitstamp, Kraken</strong>: confronto del prezzo tra piattaforme;</li>
+      <li><strong>Kraken</strong> (api.kraken.com) e <strong>Coinbase</strong> (api.coinbase.com): fonti di riserva
+          per prezzi e candele quando Binance non risponde;</li>
       <li><strong>CoinGecko</strong>: capitalizzazione di mercato e volumi;</li>
       <li><strong>CryptoCompare</strong>: storico dei prezzi per il simulatore;</li>
       <li><strong>Alternative.me</strong>: indice Fear &amp; Greed (sentiment di mercato);</li>
@@ -69,7 +73,8 @@
        che ha una propria informativa sulla privacy.</p>
 
     <h2>Pubblicità (Google AdMob)</h2>
-    <p>L'app mostra un banner pubblicitario fornito da <strong>Google AdMob</strong>. Per mostrare gli annunci e
+    <p>L'app mostra un banner pubblicitario fornito da <strong>Google AdMob</strong> (non compare se hai acquistato
+       "Rimuovi annunci"). Per mostrare gli annunci e
        misurarne l'efficacia, Google può raccogliere e trattare dati come l'identificativo pubblicitario del
        dispositivo, l'indirizzo IP (e quindi una posizione approssimativa), informazioni sul dispositivo e le
        interazioni con gli annunci.</p>
@@ -79,8 +84,29 @@
        l'identificativo pubblicitario dalle impostazioni di Android (Google &gt; Annunci).</p>
     <p>Come Google usa i dati: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
 
+    <h2>Acquisti in-app (Google Play)</h2>
+    <p>Puoi acquistare facoltativamente <strong>"Rimuovi annunci"</strong>, che toglie la pubblicità dall'app.
+       Il pagamento è gestito interamente da <strong>Google Play</strong>: lo sviluppatore non riceve i dati della
+       tua carta o del tuo metodo di pagamento, né il tuo nome o la tua email. L'app riceve da Google Play solo la
+       conferma che l'acquisto è stato fatto, per poter togliere gli annunci anche dopo una reinstallazione.
+       Si applica l'informativa di Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+
+    <h2>Avvisi di prezzo, notifiche e widget</h2>
+    <p>Gli avvisi che imposti (prezzo sopra o sotto una soglia, probabilità di rialzo) e i dati del widget della
+       schermata Home restano solo sul telefono. Circa ogni 30 minuti l'app controlla i prezzi in background
+       (tramite il servizio Android WorkManager), scaricandoli dai servizi elencati sopra, e se un avviso scatta
+       mostra una notifica sul dispositivo. Nessun dato degli avvisi viene inviato allo sviluppatore o a terzi
+       e l'app non usa notifiche push da server. Puoi disattivare le notifiche dalle impostazioni di Android.</p>
+
     <h2>Autorizzazioni</h2>
-    <p>L'app usa solo l'accesso a Internet, necessario per scaricare i dati e gli annunci.</p>
+    <ul>
+      <li><strong>Internet e stato della rete</strong>: per scaricare i dati di mercato e gli annunci;</li>
+      <li><strong>Notifiche</strong>: per gli avvisi di prezzo (su Android 13 e successivi viene chiesta quando crei
+          il primo avviso; puoi rifiutarla e usare l'app normalmente);</li>
+      <li><strong>ID pubblicità</strong> (AD_ID): usato da Google AdMob per gli annunci, come descritto sopra;</li>
+      <li><strong>Fatturazione Google Play</strong>: per l'acquisto facoltativo "Rimuovi annunci".</li>
+    </ul>
+    <p>L'app non accede a posizione, contatti, fotocamera, microfono o file personali.</p>
 
     <h2>Minori</h2>
     <p>Xcrypto non è destinata ai minori di 18 anni e lo sviluppatore non raccoglie consapevolmente dati di minori.</p>
@@ -88,7 +114,8 @@
     <h2>I tuoi diritti</h2>
     <p>Secondo il GDPR hai diritto di accesso, rettifica, cancellazione, limitazione e opposizione al trattamento,
        e puoi presentare reclamo al Garante per la protezione dei dati personali. Poiché lo sviluppatore non
-       conserva dati personali, per i dati raccolti da Google per la pubblicità puoi rivolgerti direttamente a Google.
+       conserva dati personali, per i dati raccolti da Google per la pubblicità e per gli acquisti puoi rivolgerti
+       direttamente a Google.
        Per qualsiasi domanda puoi scrivere all'indirizzo email indicato sopra.</p>
 
     <h2>Modifiche</h2>
@@ -114,7 +141,9 @@
     <p>The app stores only in its private storage on the phone:</p>
     <ul>
       <li>downloaded market data (prices and history), so it runs faster and also works on a weak connection;</li>
-      <li>settings (language and number of coins analysed).</li>
+      <li>settings (language and number of coins analysed);</li>
+      <li>your favourite coins, coins you added and the price alerts you set;</li>
+      <li>whether you bought "Remove ads" (only as a reminder: the check is done by Google Play).</li>
     </ul>
     <p>This data is not sent to the developer. It is deleted when you uninstall the app, or from
        Android Settings &gt; Apps &gt; Xcrypto &gt; Storage &gt; Clear data.</p>
@@ -125,6 +154,8 @@
     <ul>
       <li><strong>Binance</strong> (api.binance.com, data-api.binance.vision): prices, candles and volume;</li>
       <li><strong>Coinbase, Bitstamp, Kraken</strong>: price comparison across exchanges;</li>
+      <li><strong>Kraken</strong> (api.kraken.com) and <strong>Coinbase</strong> (api.coinbase.com): backup sources
+          for prices and candles when Binance does not respond;</li>
       <li><strong>CoinGecko</strong>: market cap and volume;</li>
       <li><strong>CryptoCompare</strong>: price history for the simulator;</li>
       <li><strong>Alternative.me</strong>: Fear &amp; Greed index (market sentiment);</li>
@@ -134,7 +165,8 @@
        its own privacy policy.</p>
 
     <h2>Advertising (Google AdMob)</h2>
-    <p>The app shows a banner ad provided by <strong>Google AdMob</strong>. To serve ads and measure their
+    <p>The app shows a banner ad provided by <strong>Google AdMob</strong> (it is not shown if you bought
+       "Remove ads"). To serve ads and measure their
        performance, Google may collect and process data such as the device's advertising ID, the IP address (and
        therefore an approximate location), device information and interactions with ads.</p>
     <p>In the European Economic Area, the United Kingdom and Switzerland, Google's consent form appears at first
@@ -143,8 +175,29 @@
        (Google &gt; Ads).</p>
     <p>How Google uses data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
 
+    <h2>In-app purchases (Google Play)</h2>
+    <p>You can optionally buy <strong>"Remove ads"</strong>, which removes advertising from the app. Payment is
+       handled entirely by <strong>Google Play</strong>: the developer does not receive your card or payment method
+       details, nor your name or email. The app only receives confirmation from Google Play that the purchase was
+       made, so ads stay removed even after reinstalling. Google's privacy policy applies:
+       <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+
+    <h2>Price alerts, notifications and widget</h2>
+    <p>The alerts you set (price above or below a threshold, probability of a rise) and the Home screen widget data
+       stay only on the phone. About every 30 minutes the app checks prices in the background (using the Android
+       WorkManager service), downloading them from the services listed above, and shows a notification on the
+       device when an alert is triggered. No alert data is sent to the developer or third parties, and the app does
+       not use server push notifications. You can turn notifications off in Android settings.</p>
+
     <h2>Permissions</h2>
-    <p>The app only uses Internet access, which is needed to download data and ads.</p>
+    <ul>
+      <li><strong>Internet and network state</strong>: to download market data and ads;</li>
+      <li><strong>Notifications</strong>: for price alerts (on Android 13 and later it is requested when you create
+          your first alert; you can refuse it and still use the app);</li>
+      <li><strong>Advertising ID</strong> (AD_ID): used by Google AdMob for ads, as described above;</li>
+      <li><strong>Google Play Billing</strong>: for the optional "Remove ads" purchase.</li>
+    </ul>
+    <p>The app does not access your location, contacts, camera, microphone or personal files.</p>
 
     <h2>Children</h2>
     <p>Xcrypto is not intended for anyone under 18, and the developer does not knowingly collect data from minors.</p>
@@ -152,7 +205,7 @@
     <h2>Your rights</h2>
     <p>Under the GDPR you have the right of access, rectification, erasure, restriction and objection, and you may
        lodge a complaint with your data protection authority. Since the developer keeps no personal data, for data
-       collected by Google for advertising you can contact Google directly. For any question, write to the email
+       collected by Google for advertising and purchases you can contact Google directly. For any question, write to the email
        address above.</p>
 
     <h2>Changes</h2>
